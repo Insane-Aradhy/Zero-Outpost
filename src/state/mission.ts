@@ -39,6 +39,9 @@ interface StartOverrides {
   crew?: number;
   durationSols?: number;
   difficulty?: Difficulty;
+  name?: string;
+  site?: string;
+  briefSlug?: string;
 }
 
 export interface ActionResult {
@@ -152,6 +155,9 @@ export const useMissionStore = create<MissionStore>()((set, get) => ({
       crew: current.crewCount,
       durationSols: current.durationSols,
       difficulty: current.difficulty,
+      name: current.scenarioName,
+      site: current.site,
+      briefSlug: current.briefSlug,
     });
     persistMission(mission);
     set({

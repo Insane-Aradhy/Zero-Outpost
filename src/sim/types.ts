@@ -247,6 +247,7 @@ export interface MissionState {
   id: string;
   scenarioId: string;
   scenarioName: string;
+  briefSlug?: string;
   planet: Planet;
   site: string;
   difficulty: Difficulty;

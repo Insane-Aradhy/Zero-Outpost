@@ -6,6 +6,7 @@ import {
   FlaskConical,
   Gauge,
   Hammer,
+  LayoutDashboard,
   LogOut,
   Menu,
   Microscope,
@@ -14,6 +15,7 @@ import {
   Rocket,
   Save,
   Settings,
+  ShieldCheck,
   Sparkles,
   TriangleAlert,
 } from "lucide-react";
@@ -94,9 +96,9 @@ export function TopBar() {
     <header className="relative z-30 flex h-14 shrink-0 items-center gap-2 border-b border-white/[0.07] bg-[#070b11]/92 px-2.5 backdrop-blur-xl sm:px-3.5">
       <button
         type="button"
-        onClick={() => navigate("/")}
+        onClick={() => navigate("/dashboard")}
         className="flex items-center rounded-lg p-1 transition-colors hover:bg-white/[0.04]"
-        aria-label="Outpost Zero home"
+        aria-label="Outpost Zero team dashboard"
       >
         <BrandLockup />
       </button>
@@ -183,6 +185,16 @@ export function TopBar() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-60">
+            <DropdownMenuLabel className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              Team workspace
+            </DropdownMenuLabel>
+            <DropdownMenuItem onClick={() => navigate("/dashboard")}>
+              <LayoutDashboard className="size-3.5" /> Team overview
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => navigate("/admin")}>
+              <ShieldCheck className="size-3.5" /> Admin workspace
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
             <DropdownMenuLabel className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
               Mission control
             </DropdownMenuLabel>

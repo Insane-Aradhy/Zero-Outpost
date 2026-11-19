@@ -2,10 +2,15 @@
 
 **Beyond Earth. Beyond Survival.**
 
-An interactive 3D aerospace engineering simulator for designing, constructing
-and operating a lunar or Martian outpost. The 3D outpost is the primary
-interface: every habitat, array, tank, scrubber and greenhouse is bound to a
-single fixed-timestep simulation engine.
+An internal aerospace learning workspace for the team. Teammates sign in, open
+their own dashboard, browse a shared catalogue of mission briefs and launch a
+live 3D outpost simulation. The 3D outpost is the primary interface: every
+habitat, array, tank, scrubber and greenhouse is bound to a single
+fixed-timestep simulation engine.
+
+Each mission has a detail page and a shared brief. Signed-in teammates with an
+email account can create, edit, publish and archive catalogue entries from the
+admin workspace.
 
 ## Run
 
@@ -16,13 +21,28 @@ bun run dev
 
 Routes:
 
-- `/` — cinematic landing experience and mission catalogue.
-- `/auth` — email one-time-code or guest access; returns you to the mission you
-  asked for.
-- `/dashboard` — protected mission-control shell (requires sign-in).
+- `/` — cinematic landing experience and mission overview.
+- `/auth` — email one-time-code sign-in or account creation; guest access is
+  available for local exploration. Protected routes return you to the page you
+  asked for after signing in.
+- `/dashboard` — protected personal team dashboard: live assignment, shared
+  catalogue, recent outcomes and workspace guide.
+- `/missions/:slug` — protected detail page for one mission brief, with
+  objectives, timeline, constraints and launch controls.
+- `/admin` — protected admin workspace for creating, editing, publishing,
+  archiving and deleting mission briefs. Email accounts only.
+- `/command` — protected 3D mission-control console and live simulation.
 
 ## What is implemented
 
+- **Team workspace** — email sign-in and automatic account creation, a personal
+  dashboard, local mission continuity, archived outcomes and a shared catalogue.
+- **Mission detail pages** — a single brief per item with learning focus,
+  objectives, scheduled events, crew and duration, launch control and an admin
+  edit path.
+- **Admin workspace** — create briefs from any of the eight simulation templates,
+  edit copy and settings, publish, move back to drafts, archive or delete. Guest
+  sessions are blocked from changing shared content.
 - **Mission setup** — eight scenarios across lunar and Martian sites, with
   configurable duration, crew, difficulty, reserves, budget and mass.
 - **Live 3D command** — procedural terrain, craters, rocks, stars, dust,
@@ -66,12 +86,20 @@ src/
   world/      React Three Fiber landing and outpost scenes
   components/ command shell, overlays, charts and shared UI
   lib/        versioned persistence, formatting and helpers
-  pages/      landing, auth and dashboard routes
+  convex/     auth plus the mission catalogue queries, seeding and mutations
+  pages/      landing, auth, team dashboard, mission detail, admin and console
+  components/ command shell, workspace, overlays, charts and shared UI
 ```
 
 The engine is independent of React. The mission store mutates simulation state
 in place and publishes a shallow copy for rendering; the 3D scene reads the same
 state as the telemetry panels.
+
+The shared catalogue lives in the `missions` Convex table. On the first visit it
+seeds one record for each of the eight simulation templates; after that, admin
+edits are authoritative and deleted records are not silently recreated. Guest
+sessions can read their own dashboard and catalogue but cannot mutate shared
+briefs.
 
 ## Simulation assumptions
 

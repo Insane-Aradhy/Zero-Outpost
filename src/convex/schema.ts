@@ -32,12 +32,42 @@ const schema = defineSchema(
       role: v.optional(roleValidator), // role of the user. do not remove
     }).index("email", ["email"]), // index for the email. do not remove or modify
 
-    // add other tables here
+    // Team mission catalogue. Records are briefs and learning missions that
+    // link back to one of the eight simulation scenario templates.
+    missions: defineTable({
+      slug: v.string(),
+      title: v.string(),
+      codename: v.string(),
+      planet: v.union(v.literal("lunar"), v.literal("mars")),
+      site: v.string(),
+      summary: v.string(),
+      briefing: v.string(),
+      focus: v.string(),
+      difficulty: v.string(),
+      status: v.union(
+        v.literal("draft"),
+        v.literal("active"),
+        v.literal("archived"),
+      ),
+      scenarioId: v.string(),
+      durationSols: v.number(),
+      crew: v.number(),
+      objectives: v.array(v.string()),
+      order: v.number(),
+      createdBy: v.optional(v.id("users")),
+      createdAt: v.number(),
+      updatedAt: v.number(),
+    })
+      .index("by_slug", ["slug"])
+      .index("by_status", ["status"])
+      .index("by_order", ["order"]),
 
-    // tableName: defineTable({
-    //   ...
-    //   // table fields
-    // }).index("by_field", ["field"])
+    // One-time catalogue bootstrap marker so deleted starter briefs are not
+    // silently recreated on the next visit.
+    catalogueMeta: defineTable({
+      key: v.string(),
+      seededAt: v.number(),
+    }).index("by_key", ["key"]),
   },
   {
     schemaValidation: false,

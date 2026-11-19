@@ -109,8 +109,8 @@ export function MissionSetup({ embedded = false }: { embedded?: boolean }) {
         <header className="flex items-center justify-between gap-4">
           {embedded ? (
             <div>
-              <p className="eyebrow">Mission selection</p>
-              <h1 className="display mt-1 text-lg">New mission profile</h1>
+              <p className="eyebrow">Learning catalogue</p>
+              <h1 className="display mt-1 text-lg">Choose a mission</h1>
             </div>
           ) : (
             <BrandLockup />
@@ -126,9 +126,9 @@ export function MissionSetup({ embedded = false }: { embedded?: boolean }) {
                 variant="ghost"
                 size="sm"
                 className="text-[11px]"
-                onClick={() => navigate("/")}
+                onClick={() => navigate("/dashboard")}
               >
-                <ChevronLeft className="size-3.5" /> Home
+                <ChevronLeft className="size-3.5" /> Workspace
               </Button>
             )}
             {!embedded && (
@@ -162,11 +162,11 @@ export function MissionSetup({ embedded = false }: { embedded?: boolean }) {
             <div className="max-w-2xl">
               <SectionLabel>Mission selection</SectionLabel>
               <h2 className="display mt-3 text-3xl leading-[1.08] tracking-tight sm:text-4xl">
-                Choose your frontier.
+                Choose a learning mission.
               </h2>
               <p className="mt-3 max-w-xl text-[13px] leading-6 text-muted-foreground">
-                Eight scenarios, one engineering engine. Each profile changes the environment,
-                starting infrastructure, objectives and the pressure your design will face.
+                Eight briefs, one engineering engine. Each mission changes the environment,
+                starting infrastructure, objectives and the pressure your team will face.
               </p>
             </div>
 
@@ -385,10 +385,10 @@ export function MissionSetup({ embedded = false }: { embedded?: boolean }) {
             </div>
 
             <Button className="mt-4 h-10 w-full gap-2 text-[11px]" onClick={handleStart}>
-              Begin mission <ArrowRight className="size-3.5" />
+              Launch mission <ArrowRight className="size-3.5" />
             </Button>
             <p className="mt-2 text-center text-[8.5px] leading-4 text-muted-foreground">
-              Starting a new profile replaces the live save. Completed missions stay in the archive.
+              Starting a new mission replaces the live save. Completed runs stay in the archive.
             </p>
             <div className="mt-3 flex items-center justify-center gap-2 border-t border-white/[0.06] pt-3">
               <button

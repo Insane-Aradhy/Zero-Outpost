@@ -35,14 +35,14 @@ function OperationalPreview() {
       <div className="pointer-events-none absolute right-16 top-[38%] size-2 rounded-full bg-[#6fd9e4]/60 shadow-[0_0_30px_8px_rgba(111,217,228,0.18)]" />
 
       <div className="relative z-10 p-10 xl:p-14">
-        <p className="eyebrow text-[#6fd9e4]/75">Mission access</p>
+        <p className="eyebrow text-[#6fd9e4]/75">Team access</p>
         <h2 className="display mt-4 max-w-md text-[clamp(2rem,3.4vw,3rem)] leading-[1.04] text-foreground">
-          Every decision leaves a trace in the telemetry.
+          Your missions, your team, one shared catalogue.
         </h2>
         <p className="mt-4 max-w-sm text-[12px] leading-6 text-muted-foreground">
-          Sign in to resume your outpost, run a new scenario, or inspect the
-          engineering record from a previous mission. Your work stays local to
-          this device.
+          Sign in to open your dashboard, pick up a live simulation and review
+          the briefs your team maintains together. New teammates create an
+          account with the same one-time code.
         </p>
       </div>
 
@@ -174,14 +174,14 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
         <div className="flex items-center justify-center px-4 py-12 sm:px-8">
           <div className="w-full max-w-[400px]">
             <div className="mb-7">
-              <p className="eyebrow">Crew console</p>
+              <p className="eyebrow">Team account</p>
               <h1 className="display mt-2 text-3xl">
-                {step === "signIn" ? "Enter mission control" : "Verify your link"}
+                {step === "signIn" ? "Sign in or create your account" : "Check your inbox"}
               </h1>
               <p className="mt-2 text-[11.5px] leading-5 text-muted-foreground">
                 {step === "signIn"
-                  ? "Use a one-time email code to resume your outpost. No password to remember."
-                  : `A six-digit code was sent to ${step.email}. It expires shortly.`}
+                  ? "Enter your work email and we will send a one-time code. New addresses create an account automatically."
+                  : `Enter the six-digit code sent to ${step.email}. It expires shortly.`}
               </p>
             </div>
 
@@ -231,7 +231,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                       </>
                     ) : (
                       <>
-                        Send verification code
+                        Continue with email
                         <ArrowRight className="size-3.5" />
                       </>
                     )}
@@ -255,12 +255,12 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                     onClick={handleGuestLogin}
                     disabled={isLoading}
                   >
-                    Continue as guest
+                    Explore as a guest
                     <ArrowRight className="size-3.5" />
                   </Button>
                   <p className="text-center text-[9px] leading-4 text-muted-foreground/65">
-                    Guest missions stay on this device. You can connect an email
-                    later without losing the outpost.
+                    Guest runs stay on this device. Use an email account for the
+                    shared dashboard and admin workspace.
                   </p>
                 </form>
               ) : (
@@ -317,7 +317,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                       </>
                     ) : (
                       <>
-                        Enter mission control
+                        Open my dashboard
                         <ArrowRight className="size-3.5" />
                       </>
                     )}
@@ -357,9 +357,9 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
             <div className="mt-5 flex items-start gap-2 text-[9px] leading-4 text-muted-foreground/65">
               <ShieldCheck className="mt-0.5 size-3 shrink-0 text-[#74c9a4]/80" />
               <p>
-                Authentication is handled securely. Mission telemetry, saves and
+                Authentication is handled securely. Mission saves and
                 simulation history remain in this browser unless you export
-                them.
+                them; team briefs live in the shared workspace.
               </p>
             </div>
           </div>

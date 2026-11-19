@@ -12,6 +12,7 @@ import {
   Compass,
   GitBranch,
   Globe2,
+  LayoutDashboard,
   Layers,
   Moon,
   Orbit,
@@ -32,6 +33,7 @@ const AUTH_HREF = "/auth?returnTo=%2Fdashboard";
 
 const NAV = [
   { label: "Simulator", href: "#simulator" },
+  { label: "Team workspace", href: "#workspace" },
   { label: "Missions", href: "#missions" },
   { label: "Engineering", href: "#engineering" },
   { label: "How it works", href: "#how" },
@@ -222,7 +224,7 @@ export default function Landing() {
               Sign in
             </Button>
             <Button size="sm" className="h-8 gap-1.5 px-3 text-[11px]" onClick={() => navigate(AUTH_HREF)}>
-              Start mission <ArrowRight className="size-3" />
+              Open workspace <ArrowRight className="size-3" />
             </Button>
           </div>
         </div>
@@ -245,7 +247,7 @@ export default function Landing() {
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 backdrop-blur">
               <span className="size-1.5 animate-oz-pulse rounded-full bg-[#6fd9e4]" />
               <span className="text-[9.5px] uppercase tracking-[0.22em] text-muted-foreground">
-                Interactive aerospace simulator · v3.0
+                Internal aerospace learning platform
               </span>
             </div>
 
@@ -261,8 +263,9 @@ export default function Landing() {
 
             <p className="mt-5 max-w-[480px] text-[13.5px] leading-7 text-muted-foreground">
               Humanity&apos;s next frontier is not waiting to be explored. It is waiting to be
-              engineered. Design, construct and sustain a lunar or Martian outpost where every
-              kilowatt, litre and kilogram has a consequence.
+              engineered. This is the team&apos;s shared place to learn mission design by
+              running lunar and Martian outposts where every kilowatt, litre and kilogram has
+              a consequence.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
@@ -271,7 +274,7 @@ export default function Landing() {
                 className="h-11 gap-2 px-5 text-[12px]"
                 onClick={() => navigate(AUTH_HREF)}
               >
-                <Rocket className="size-4" /> Start your mission
+                <Rocket className="size-4" /> Open your workspace
               </Button>
               <Button
                 variant="outline"
@@ -290,7 +293,7 @@ export default function Landing() {
                 className="mt-4 flex items-center gap-2 text-[10.5px] text-muted-foreground transition-colors hover:text-[#9fe7ef]"
               >
                 <span className="size-1 rounded-full bg-[#74c9a4]" />
-                Continue {saved.scenarioName} · Sol {saved.sol} · {saved.site}
+Continue {saved.scenarioName} · Sol {saved.sol} · {saved.site}
                 <ArrowRight className="size-3" />
               </button>
             )}
@@ -303,7 +306,7 @@ export default function Landing() {
                 <CheckCircle2 className="size-3 text-[#74c9a4]" /> 14 interdependent systems
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3 text-[#74c9a4]" /> Local save &amp; offline play
+                <CheckCircle2 className="size-3 text-[#74c9a4]" /> Local saves &amp; shared briefs
               </span>
             </div>
           </motion.div>
@@ -323,7 +326,7 @@ export default function Landing() {
             ["8", "mission profiles", "from first lunar outpost to a 500-sol campaign"],
             ["22", "engineered modules", "power, life support, agriculture, ISRU and research"],
             ["14", "simulated systems", "coupled, not independent resource meters"],
-            ["0", "external services", "everything runs locally in the browser"],
+            ["1", "shared catalogue", "team briefs are managed together; runs stay local"],
           ].map(([value, label, detail]) => (
             <div key={label} className="px-4 py-6 first:pl-0 sm:px-6">
               <p className="display text-3xl text-foreground">{value}</p>
@@ -446,7 +449,83 @@ export default function Landing() {
         </div>
       </section>
 
-      <section id="missions" className="border-y border-white/[0.06] bg-[#070b11] py-20 lg:py-24">
+      <section id="workspace" className="border-y border-white/[0.06] bg-[#070b11] py-20 lg:py-24">
+        <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow">Built for the team</p>
+            <h2 className="display mt-3 text-[clamp(1.9rem,4vw,3.1rem)] leading-[1.05]">
+              One place to brief, run and improve every mission.
+            </h2>
+            <p className="mt-4 max-w-xl text-[13px] leading-6 text-muted-foreground">
+              Everyone signs in to their own dashboard. The catalogue is shared, so
+              the team learns from the same briefs and the same engineering record
+              instead of scattered notes.
+            </p>
+          </Reveal>
+
+          <div className="mt-9 grid gap-3 lg:grid-cols-3">
+            {[
+              {
+                icon: LayoutDashboard,
+                accent: "#6fd9e4",
+                eyebrow: "Personal home",
+                title: "Your dashboard",
+                body: "Pick up a live simulation, revisit an archived outcome and see what the team is working on. Every teammate gets their own starting point.",
+                note: "Assignments · recent outcomes · saved runs",
+              },
+              {
+                icon: BookOpen,
+                accent: "#e7b45b",
+                eyebrow: "One item, one page",
+                title: "A real mission brief",
+                body: "Open a mission to see its objectives, learning focus, scheduled events, crew and launch controls. No hunting through a dashboard for the details.",
+                note: "Objectives · timeline · launch control",
+              },
+              {
+                icon: ShieldCheck,
+                accent: "#74c9a4",
+                eyebrow: "Shared operations",
+                title: "An admin workspace",
+                body: "Draft new learning missions, edit the copy, publish when ready and archive what the team has outgrown. The catalogue stays owned and current.",
+                note: "Create · edit · publish · archive",
+              },
+            ].map((item, index) => (
+              <Reveal key={item.title} delay={index * 0.06}>
+                <div className="relative h-full overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.015] p-5">
+                  <div
+                    className="absolute inset-x-0 top-0 h-px"
+                    style={{ background: `linear-gradient(90deg, transparent, ${item.accent}, transparent)` }}
+                  />
+                  <div
+                    className="flex size-8 items-center justify-center rounded-lg border"
+                    style={{ borderColor: `${item.accent}33`, background: `${item.accent}12`, color: item.accent }}
+                  >
+                    <item.icon className="size-4" />
+                  </div>
+                  <p className="eyebrow mt-4" style={{ color: `${item.accent}cc` }}>{item.eyebrow}</p>
+                  <h3 className="display mt-1.5 text-[17px]">{item.title}</h3>
+                  <p className="mt-2 text-[10.5px] leading-5 text-muted-foreground">{item.body}</p>
+                  <p className="data mt-4 border-t border-white/[0.06] pt-3 text-[8px] uppercase tracking-[0.14em] text-muted-foreground/70">
+                    {item.note}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <Button className="h-9 gap-2 px-4 text-[11px]" onClick={() => navigate(AUTH_HREF)}>
+              Sign in or create an account
+              <ArrowRight className="size-3.5" />
+            </Button>
+            <p className="text-[9.5px] text-muted-foreground">
+              One-time email code · no password required · guest access available
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="missions" className="border-b border-white/[0.06] bg-[#070b11] py-20 lg:py-24">
         <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6">
           <Reveal>
             <p className="eyebrow">Choose your frontier</p>
@@ -495,7 +574,7 @@ export default function Landing() {
                     className="mt-3 h-9 w-full gap-2 border-white/12 text-[10.5px]"
                     onClick={() => navigate(AUTH_HREF)}
                   >
-                    Start a lunar mission <ArrowRight className="size-3.5" />
+                    Open lunar missions <ArrowRight className="size-3.5" />
                   </Button>
                 </div>
               </div>
@@ -540,7 +619,7 @@ export default function Landing() {
                     className="mt-3 h-9 w-full gap-2 border-white/12 text-[10.5px]"
                     onClick={() => navigate(AUTH_HREF)}
                   >
-                    Start a Martian mission <ArrowRight className="size-3.5" />
+                    Open Martian missions <ArrowRight className="size-3.5" />
                   </Button>
                 </div>
               </div>
@@ -560,7 +639,7 @@ export default function Landing() {
                   <button
                     key={scenario.id}
                     type="button"
-                    onClick={() => navigate(AUTH_HREF)}
+                    onClick={() => navigate(`/missions/${scenario.id}`)}
                     className="group flex items-center gap-3 border-t border-white/[0.05] py-2.5 text-left first:border-t-0 sm:first:border-t [&:nth-child(2)]:sm:border-t-0"
                   >
                     <span className="data w-4 text-[9px] text-white/25">
@@ -616,14 +695,14 @@ export default function Landing() {
               Simplified physics, honest accounting.
             </h2>
             <p className="mt-4 max-w-md text-[12.5px] leading-6 text-muted-foreground">
-              The simulator uses documented assumptions so a classroom mission can run in minutes.
+              The simulator uses documented assumptions so the team can run a full mission in minutes.
               It does not pretend to be a flight dynamics tool — and it says so, in the interface.
             </p>
             <div className="mt-5 space-y-2">
               {[
                 { icon: Radiation, text: "Radiation dose is tracked cumulatively in mSv with shielding attenuation." },
                 { icon: Rocket, text: "Water electrolysis, recycling efficiency and crop water demand are coupled." },
-                { icon: BookOpen, text: "Every module includes failure modes and trade-offs written for students." },
+                { icon: BookOpen, text: "Every module includes failure modes and trade-offs written for the team." },
               ].map((item) => (
                 <div key={item.text} className="flex items-start gap-2.5">
                   <item.icon className="mt-0.5 size-3.5 shrink-0 text-[#6fd9e4]/80" />
@@ -664,17 +743,17 @@ export default function Landing() {
             {
               icon: BrainCircuit,
               title: "Systems thinking",
-              body: "Students see that life support is not a meter to top up. It is a chain of power, water, chemistry and maintenance decisions.",
+              body: "Your team sees that life support is not a meter to top up. It is a chain of power, water, chemistry and maintenance decisions.",
             },
             {
               icon: GitBranch,
               title: "Root-cause analysis",
-              body: "Failures produce a causal record. The investigation workspace asks students to connect cause, propagation and outcome.",
+              body: "Failures produce a causal record. The investigation workspace asks teammates to connect cause, propagation and outcome.",
             },
             {
               icon: Sparkles,
               title: "Evidence over intuition",
-              body: "The what-if lab and analytics workspace let students prove a redesign with data instead of arguing about it.",
+              body: "The what-if lab and analytics workspace let the team prove a redesign with data instead of arguing about it.",
             },
           ].map((item) => (
             <Reveal key={item.title}>
@@ -691,7 +770,7 @@ export default function Landing() {
       <section className="border-t border-white/[0.06] bg-[linear-gradient(180deg,#08131a_0%,#060a0f_100%)]">
         <div className="mx-auto flex w-full max-w-[1320px] flex-col items-start gap-6 px-4 py-16 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:py-20">
           <div>
-            <p className="eyebrow text-[#6fd9e4]/80">Begin development, commander</p>
+            <p className="eyebrow text-[#6fd9e4]/80">Internal mission control</p>
             <h2 className="display mt-3 max-w-xl text-[clamp(1.9rem,5vw,3.6rem)] leading-[1.02]">
               The frontier is waiting to be engineered.
             </h2>
@@ -702,7 +781,7 @@ export default function Landing() {
           </div>
           <div className="flex flex-wrap gap-2.5">
             <Button size="lg" className="h-11 gap-2 px-5 text-[12px]" onClick={() => navigate(AUTH_HREF)}>
-              <Rocket className="size-4" /> Start your mission
+              <Rocket className="size-4" /> Open the workspace
             </Button>
             <Button
               variant="outline"
@@ -739,7 +818,7 @@ export default function Landing() {
               Launch console
             </button>
             <span className="text-white/15">|</span>
-            <span className="text-muted-foreground/60">Local save · WebGL · Classroom-ready</span>
+            <span className="text-muted-foreground/60">Local save · WebGL · Team-ready</span>
           </div>
         </div>
       </footer>

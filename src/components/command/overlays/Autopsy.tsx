@@ -261,7 +261,7 @@ export function Autopsy() {
         <Callout tone="warn" title="How to read this">
           Each arrow is a dependency, not a proof of causation. Alerts record the measured condition
           and its cause; use both together. Replaying with a changed design is the strongest
-          evidence a student can gather.
+          evidence a teammate can gather.
         </Callout>
       </div>
 

@@ -1,11 +1,11 @@
 {
-  "name": "freebuff.com application",
-  "short_name": "freebuff.com",
-  "description": "freebuff.com application",
-  "start_url": "/",
+  "name": "OUTPOST ZERO — Team Workspace",
+  "short_name": "OUTPOST ZERO",
+  "description": "Internal aerospace learning workspace for mission briefs, live outpost simulations and shared catalogue administration.",
+  "start_url": "/dashboard",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#05080d",
+  "theme_color": "#080b12",
   "icons": [
     {
       "src": "/logo.svg",

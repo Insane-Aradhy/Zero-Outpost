@@ -17,7 +17,7 @@ export const SIM_VERSION = 3;
 export const HOURS_PER_SOL = 24;
 
 export const SIM_ASSUMPTIONS = [
-  "Each sol is modelled as 24 h. Lunar and Martian day lengths (29.5 Earth days and 24 h 39 m) are compressed so a classroom session can experience night cycles.",
+  "Each sol is modelled as 24 h. Lunar and Martian day lengths (29.5 Earth days and 24 h 39 m) are compressed so a single team session can experience night cycles.",
   "Surface solar irradiance is simplified to a clear-sky reference with a 12 h illuminated window. Array output scales with sun elevation, dust soiling and storm attenuation.",
   "Crew metabolism is 0.84 kg O₂, 1.0 kg CO₂, 3.5 L water and 1.8 kg food per person per sol.",
   "Water electrolysis consumes 1.2 L of water per kg of oxygen produced, including processing losses.",
@@ -176,7 +176,14 @@ function emptyEnvironment(planet: "lunar" | "mars", iceAccess: number): Environm
 
 export function createMission(
   scenario: Scenario,
-  overrides: { crew?: number; durationSols?: number; difficulty?: Difficulty } = {},
+  overrides: {
+    crew?: number;
+    durationSols?: number;
+    difficulty?: Difficulty;
+    name?: string;
+    site?: string;
+    briefSlug?: string;
+  } = {},
 ): MissionState {
   const crew = overrides.crew ?? scenario.crew;
   const durationSols = overrides.durationSols ?? scenario.durationSols;
@@ -205,9 +212,10 @@ export function createMission(
     version: SIM_VERSION,
     id: `${scenario.codename}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
     scenarioId: scenario.id,
-    scenarioName: scenario.name,
+    scenarioName: overrides.name ?? scenario.name,
+    briefSlug: overrides.briefSlug,
     planet: scenario.planet,
-    site: scenario.site,
+    site: overrides.site ?? scenario.site,
     difficulty,
     durationSols,
     sol: 0,
